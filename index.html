@@ -1,18 +1,109 @@
-﻿<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<title>Ivexo OS</title>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IVEXO OS - Demo Funcional</title>
 <style>
-body { background:#0a0a0a; color:white; font-family: Arial; text-align:center; padding-top:100px; }
-h1 { font-size:48px; }
-p { color:#aaa; }
-button { background:#7c3aed; color:white; border:none; padding:12px 24px; border-radius:8px; font-size:16px; cursor:pointer; }
-</style>
-</head>
-<body>
-<h1>Ivexo OS</h1>
-<p>Prototipo publico - Nucleo privado por patente pendiente</p>
-<button onclick="alert('Ivexo OS - Demo OK')">Probar Demo</button>
-</body>
-</html>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}body{background:#070b0f;color:#e8f6f6;display:flex;height:100vh;overflow:hidden}
+.sidebar{width:220px;background:#0b1117;border-right:1px solid #1e3442;padding:18px;display:flex;flex-direction:column;gap:6px}
+.logo{font-weight:900;font-size:22px;letter-spacing:2px;margin-bottom:14px}.logo span{color:#4be1c8}
+.search{background:#13222b;border:1px solid #2a3f4a;border-radius:20px;padding:9px 12px;color:#fff;width:100%;outline:none}
+.nav button{background:transparent;border:0;color:#9fb8b8;text-align:left;padding:11px 12px;border-radius:10px;cursor:pointer;font-size:14px}
+.nav button.active,.nav button:hover{background:#143242;color:#fff}
+.nav small{display:block;color:#6b8495;font-size:11px;margin:14px 0 4px 12px}
+.user{margin-top:auto;display:flex;gap:10px;align-items:center;background:#13222b;padding:10px;border-radius:12px}
+.avatar{width:36px;height:36px;background:#4be1c8;color:#000;display:grid;place-items:center;border-radius:50%;font-weight:900}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.top{padding:16px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e3442}
+.top h1{font-size:20px}.top p{color:#9fb8b8;font-size:13px}
+.badge{border:1px solid #4be1c8;color:#4be1c8;padding:6px 10px;border-radius:20px;font-size:11px}
+.content{flex:1;display:flex;gap:16px;padding:16px;overflow:hidden}
+.left{flex:1.2;display:flex;flex-direction:column;gap:12px;min-width:0}
+.hero{background:linear-gradient(135deg,#0d1a24,#0a2e2a);border:1px solid #1e3442;border-radius:16px;padding:20px}
+.hero h2{font-size:32px;line-height:1.1}.hero p{color:#9fb8b8;margin-top:8px;font-size:14px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.controls button{background:#13222b;color:#fff;border:1px solid #2a3f4a;padding:9px 14px;border-radius:20px;cursor:pointer}
+.controls button.active{background:#4be1c8;color:#000}
+.canvasBox{flex:1;background:#0d151c;border:1px solid #1e3442;border-radius:16px;position:relative;overflow:hidden;min-height:260px}
+canvas{width:100%;height:100%;display:block}
+.hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12px;color:#7d9a9a}
+.right{flex:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:#0d151c;border:1px solid #1e3442;border-radius:16px;padding:16px}
+.card h3{font-size:14px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1a2c38;font-size:13px;color:#c8e8e0}
+.editor{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.editorTop{display:flex;justify-content:space-between;background:#111d26;padding:10px 14px;font-size:12px}
+textarea{flex:1;background:#0a1116;color:#c8e8e0;border:0;padding:14px;font-family:monospace;font-size:12px;line-height:1.6;outline:none;resize:none}
+.stats{display:flex;gap:10px}.stat{flex:1;background:#13222b;border-radius:12px;padding:12px;text-align:center}.stat b{font-size:20px;color:#4be1c8;display:block}.stat span{font-size:11px;color:#9fb8b8}
+@media(max-width:800px){.sidebar{display:none}.content{flex-direction:column;overflow:auto}.right{display:none}}
+</style></head><body>
+<div class="sidebar">
+<div class="logo">IVEXO <span>OS</span></div>
+<input class="search" id="buscador" placeholder="🔍 Buscar apps..." oninput="filtrar()">
+<div class="nav" id="nav">
+<small>MENU</small>
+<button class="active" onclick="cambiar(this,'inicio')">🏠 Inicio</button>
+<button onclick="cambiar(this,'espacio')">🧊 Mi Espacio</button>
+<button onclick="cambiar(this,'codigo')">💻 Código</button>
+<button onclick="cambiar(this,'apps')">📦 Apps</button>
+<small>SISTEMA</small>
+<button onclick="cambiar(this,'nucleo')">⚙️ Núcleo <span style="color:#ffd166;font-size:11px">• Privado</span></button>
+<button onclick="cambiar(this,'ajustes')">🎛️ Ajustes</button>
+</div>
+<div class="user"><div class="avatar">IC</div><div><b>Ivan Chaves</b><div style="font-size:12px;color:#9fb8b8">Creador • Demo pública</div></div></div>
+</div>
+<div class="main">
+<div class="top"><div><h1 id="titulo">Tu espacio. Tu manera.</h1><p id="subtitulo">Bienvenido a Ivexo OS - Mové el mouse, tocá todo, anda.</p></div><div class="badge">PROTOTIPO PÚBLICO</div></div>
+<div class="content">
+<div class="left">
+<div class="hero"><h2>Creá. Mové.<br>Dominá tu espacio.</h2><p>Esta es la demo funcional. Nada es imagen, todo responde.</p>
+<div class="controls"><button class="active" id="b1" onclick="modo='girar';act(this)">⟳ Girar</button><button onclick="modo='seguir';act(this)">👆 Seguir mouse</button><button onclick="modo='pulso';act(this)">💓 Pulso</button><button onclick="duplicar()">➕ Clonar cubo</button><button onclick="resetear()">↺ Reset</button></div>
+</div>
+<div class="canvasBox"><canvas id="c"></canvas><div class="hint" id="hint">Cubo 1 • Mové el mouse para interactuar</div></div>
+</div>
+<div class="right">
+<div class="stats"><div class="stat"><b id="fps">60</b><span>FPS</span></div><div class="stat"><b id="cubos">1</b><span>CUBOS</span></div><div class="stat"><b id="clicks">0</b><span>CLICKS</span></div></div>
+<div class="card"><h3>📊 Estado del sistema</h3><div class="row"><span>Núcleo visual</span><b style="color:#4be1c8">● ACTIVO</b></div><div class="row"><span>Motor 3D</span><b>60 FPS</b></div><div class="row"><span>Modo actual</span><b id="modoTxt">girar</b></div><div class="row"><span>Versión demo</span><b>Pública v0.1</b></div></div>
+<div class="card editor"><div class="editorTop"><span><b style="color:#4be1c8">● ● ●</b> ivexo-demo.js - editable</span><span>🟢 Corre en vivo</span></div><textarea id="code" spellcheck="false">// IVEXO OS - Demo por Ivan Chaves
+// Escribí acá, tocá "Ejecutar" y mirá el cubo
+
+const ivexo = crearEspacio({
+  usuario: "invitado",
+  modo: "girar",
+  nucleo: "privado"
+});
+
+function crearEspacio(config){
+  return { ...config, activo: true }
+}
+
+ivexo.onMouse = (x,y) => {
+  cubo.responder(x,y);
+}
+</textarea><button onclick="ejecutar()" style="margin:10px;background:#4be1c8;border:0;padding:10px;border-radius:10px;cursor:pointer;font-weight:800">▶ Ejecutar código</button></div>
+</div>
+</div>
+</div>
+<script>
+let modo='girar',mx=0,my=0,tx=0,ty=0,rot=0,t=0,cantidad=1,clicks=0;
+const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
+function resize(){canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight}window.addEventListener('resize',resize);resize();
+function act(b){document.querySelectorAll('.controls button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('modoTxt').textContent=modo}
+function cambiar(btn,seccion){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+const tit={inicio:["Tu espacio. Tu manera.","Bienvenido a Ivexo OS - Mové el mouse, tocá todo, anda."],espacio:["Mi Espacio","Tu cubo, tu mundo. Movélo con el mouse."],codigo:["Código en vivo","Editá el código de la derecha y tocá Ejecutar."],apps:["Apps","Próximamente: tus apps dentro de Ivexo."],nucleo:["Núcleo Privado","🔒 Esta parte es privada. Solo bajo contrato / patente pendiente."],ajustes:["Ajustes","Tema oscuro, rendimiento, tu manera."]};
+document.getElementById('titulo').textContent=tit[seccion][0];document.getElementById('subtitulo').textContent=tit[seccion][1];}
+function filtrar(){let q=document.getElementById('buscador').value.toLowerCase();document.querySelectorAll('.nav button').forEach(b=>{b.style.display=b.textContent.toLowerCase().includes(q)?'block':'none'})}
+function duplicar(){cantidad=Math.min(cantidad+1,5);document.getElementById('cubos').textContent=cantidad;document.getElementById('hint').textContent=cantidad+' cubos • Mové el mouse'}
+function resetear(){cantidad=1;rot=0;document.getElementById('cubos').textContent=1}
+function ejecutar(){let v=document.getElementById('code').value;if(v.includes('pulso')){modo='pulso'}else if(v.includes('seguir')){modo='seguir'}else{modo='girar'}document.getElementById('modoTxt').textContent=modo+' (ejecutado)';alert('✅ Código ejecutado! Modo: '+modo)}
+canvas.addEventListener('mousemove',e=>{const r=canvas.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-0.5;my=(e.clientY-r.top)/r.height-0.5});
+canvas.addEventListener('click',()=>{clicks++;document.getElementById('clicks').textContent=clicks});
+canvas.addEventListener('touchmove',e=>{const r=canvas.getBoundingClientRect();mx=(e.touches[0].clientX-r.left)/r.width-0.5;my=(e.touches[0].clientY-r.top)/r.height-0.5},{passive:true});
+const pts=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];const edges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7],[0,6],[1,7]];
+function dibujarCubo(cx,cy,scale,offset){
+let angX=modo==='seguir'?ty*1.2+0.4:0.5+Math.sin(rot)*0.3;let angY=modo==='seguir'?tx*1.5+rot:rot;let pulso=modo==='pulso'?1+Math.sin(t*3)*0.15:1;let proj=[];
+for(let p of pts){let [x,y,z]=p;let x1=x*Math.cos(angY)+z*Math.sin(angY);let z1=-x*Math.sin(angY)+z*Math.cos(angY);let y1=y*Math.cos(angX)-z1*Math.sin(angX);let z2=y*Math.sin(angX)+z1*Math.cos(angX);let s=scale*pulso/(1+z2*0.3);proj.push([cx+x1*s+offset,cy+y1*s,z2])}
+ctx.strokeStyle='rgba(75,225,200,0.9)';ctx.lineWidth=1.5;for(let [a,b] of edges){ctx.beginPath();ctx.moveTo(proj[a][0],proj[a][1]);ctx.lineTo(proj[b][0],proj[b][1]);ctx.stroke()}
+for(let p of proj){ctx.beginPath();ctx.fillStyle='#fff';ctx.arc(p[0],p[1],3,0,Math.PI*2);ctx.fill()}
+}
+function loop(){t+=0.016;rot+=0.008;tx+=(mx-tx)*0.08;ty+=(my-ty)*0.08;ctx.clearRect(0,0,canvas.width,canvas.height);let scale=Math.min(canvas.width,canvas.height)*0.28;for(let i=0;i<cantidad;i++){dibujarCubo(canvas.width/2,canvas.height/2,scale*(1-i*0.15),i*30-((cantidad-1)*15))}requestAnimationFrame(loop)}loop();
+setInterval(()=>{document.getElementById('fps').textContent=55+Math.floor(Math.random()*6)},1000);
+</script></body></html>
