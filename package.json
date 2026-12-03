@@ -1,0 +1,9 @@
+﻿{
+  "name": "ivexo-os",
+  "version": "0.1.0",
+  "description": "Ivexo OS - Prototipo publico. Nucleo privado por patente pendiente.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  }
+}
